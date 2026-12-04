@@ -22,12 +22,8 @@
     body { font-family: 'Plus Jakarta Sans', sans-serif; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    .glass-card {
-      background: linear-gradient(145deg, rgba(24, 24, 27, 0.9), rgba(15, 15, 18, 0.95));
-    }
-    html:not(.dark) .glass-card {
-      background: #ffffff;
-    }
+    .glass-card { background: linear-gradient(145deg, rgba(24, 24, 27, 0.92), rgba(15, 15, 18, 0.96)); }
+    html:not(.dark) .glass-card { background: #ffffff; }
   </style>
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-[#09090b] dark:text-zinc-100 min-h-screen transition-colors duration-300">
@@ -35,7 +31,6 @@
   <!-- Top Navbar -->
   <header class="sticky top-0 z-40 backdrop-blur-xl bg-white/85 dark:bg-[#09090b]/85 border-b border-slate-200 dark:border-zinc-800/80">
     <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
-      <!-- Logo -->
       <div class="flex items-center gap-3">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 via-teal-500 to-cyan-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 text-white font-extrabold text-lg">
           H
@@ -46,29 +41,24 @@
         </div>
       </div>
 
-      <!-- Right Controls -->
       <div class="flex items-center gap-2">
-        <!-- Theme Toggle -->
-        <button id="themeToggle" title="Switch Reading Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:border-emerald-500 transition">
-          <svg id="sunIcon" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-          <svg id="moonIcon" class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button type="button" id="themeToggle" title="Switch Theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-slate-700 dark:text-zinc-300 hover:border-emerald-500 transition cursor-pointer">
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
+          <svg class="w-4 h-4 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
 
-        <!-- Cloud Sync Status -->
-        <button id="cloudSetupBtn" title="Connect Cloud Database" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-semibold flex items-center gap-1.5 hover:border-emerald-500 transition">
+        <button type="button" id="cloudSetupBtn" title="Cloud Sync Settings" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 text-xs font-semibold flex items-center gap-1.5 hover:border-emerald-500 transition cursor-pointer">
           <span id="cloudDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="cloudStatusText" class="hidden sm:inline">Local</span>
         </button>
 
-        <!-- Admin Upload PDF -->
-        <button id="adminUploadBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/20 flex items-center gap-1.5 transition active:scale-95">
+        <button type="button" id="adminUploadBtn" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs sm:text-sm font-bold shadow-lg shadow-emerald-600/20 flex items-center gap-1.5 transition active:scale-95 cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
           <span>Upload PDF</span>
         </button>
       </div>
     </div>
 
-    <!-- Search Bar -->
     <div class="max-w-6xl mx-auto px-4 pb-3.5">
       <div class="relative">
         <svg class="w-4 h-4 text-slate-400 dark:text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -91,13 +81,12 @@
           Read PDF notes directly in your browser or download them anytime for offline revision. Organized subject-wise for fast exam preparation.
         </p>
 
-        <!-- Stats -->
         <div class="flex flex-wrap items-center gap-3 text-xs font-semibold">
           <div class="px-3.5 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/10">
-            <span id="totalPdfsCount" class="text-emerald-300 font-extrabold text-sm">0</span> Study PDFs
+            <span id="totalPdfsCount" class="text-emerald-300 font-extrabold text-sm">3</span> Study PDFs
           </div>
           <div class="px-3.5 py-2 rounded-xl bg-white/10 backdrop-blur-md border border-white/10">
-            <span id="totalDownloadsCount" class="text-cyan-300 font-extrabold text-sm">0</span> Views & Downloads
+            <span id="totalDownloadsCount" class="text-cyan-300 font-extrabold text-sm">298</span> Views & Downloads
           </div>
           <div id="adminUnlockedBadge" class="hidden px-3.5 py-2 rounded-xl bg-emerald-500/20 border border-emerald-400/30 text-emerald-300">
             ✓ Admin Mode Active
@@ -108,13 +97,13 @@
 
     <!-- Subject Filter Tabs -->
     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-5">
-      <button data-sub="All" class="sub-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-md shadow-emerald-600/20 shrink-0 transition">All Subjects</button>
-      <button data-sub="Mathematics" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Mathematics</button>
-      <button data-sub="Science" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Science</button>
-      <button data-sub="Social Science" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Social Science</button>
-      <button data-sub="English" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">English</button>
-      <button data-sub="Hindi" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Hindi</button>
-      <button data-sub="Urdu" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Urdu</button>
+      <button type="button" data-sub="All" class="sub-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-600 text-white shadow-md shadow-emerald-600/20 shrink-0 transition">All Subjects</button>
+      <button type="button" data-sub="Mathematics" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Mathematics</button>
+      <button type="button" data-sub="Science" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Science</button>
+      <button type="button" data-sub="Social Science" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Social Science</button>
+      <button type="button" data-sub="English" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">English</button>
+      <button type="button" data-sub="Hindi" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Hindi</button>
+      <button type="button" data-sub="Urdu" class="sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 hover:border-emerald-500 shrink-0 transition">Urdu</button>
     </div>
 
     <!-- Notes Grid -->
@@ -136,8 +125,8 @@
       <input id="adminPasswordInput" type="password" placeholder="Enter password..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-sm focus:outline-none focus:border-emerald-500 mb-2" />
       <p id="passwordError" class="hidden text-xs text-rose-500 mb-3">Incorrect password! Default: hassan123</p>
       <div class="flex justify-end gap-2 mt-3">
-        <button id="closePassModal" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-zinc-800 text-xs font-bold">Cancel</button>
-        <button id="verifyPassBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500">Unlock</button>
+        <button type="button" id="closePassModal" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-zinc-800 text-xs font-bold">Cancel</button>
+        <button type="button" id="verifyPassBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-500">Unlock</button>
       </div>
     </div>
   </div>
@@ -147,7 +136,7 @@
     <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl my-auto">
       <div class="flex items-center justify-between mb-4">
         <h3 class="text-lg font-extrabold">Upload Study PDF</h3>
-        <button id="closeUploadModal" class="text-2xl leading-none opacity-60 hover:opacity-100">&times;</button>
+        <button type="button" id="closeUploadModal" class="text-2xl leading-none opacity-60 hover:opacity-100">&times;</button>
       </div>
 
       <form id="uploadForm" class="space-y-4">
@@ -179,12 +168,10 @@
           </div>
         </div>
 
-        <!-- Upload Mode Tabs -->
         <div>
-          <label class="block text-xs font-bold mb-1.5">Choose PDF File OR Paste Drive Link</label>
+          <label class="block text-xs font-bold mb-1.5">Choose PDF File OR Paste Google Drive Link</label>
           <input id="pdfFileInput" type="file" accept="application/pdf" class="w-full text-xs file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-emerald-600 file:text-white bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 rounded-xl p-1.5 mb-2" />
           <input id="pdfUrlInput" type="url" placeholder="Or paste Google Drive / Direct PDF link..." class="w-full px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs focus:outline-none focus:border-emerald-500" />
-          <p class="text-[11px] text-slate-500 dark:text-zinc-400 mt-1">Tip: Direct PDF upload works best under 700 KB; for large books, paste a Google Drive link.</p>
         </div>
 
         <div>
@@ -210,7 +197,7 @@
         <a id="readerDownloadBtn" href="#" download="notes.pdf" target="_blank" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1.5">
           <span>⬇</span> Download
         </a>
-        <button id="closeReaderModal" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-lg font-bold">&times;</button>
+        <button type="button" id="closeReaderModal" class="w-9 h-9 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-lg font-bold">&times;</button>
       </div>
     </div>
     <div class="flex-1 bg-zinc-950 flex items-center justify-center">
@@ -223,124 +210,120 @@
     <div class="bg-white dark:bg-zinc-900 border border-slate-200 dark:border-zinc-800 rounded-2xl max-w-md w-full p-6 shadow-2xl">
       <div class="flex items-center justify-between mb-2">
         <h3 class="text-lg font-extrabold">Connect Cloud Database</h3>
-        <button id="closeCloudModal" class="text-xl opacity-60 hover:opacity-100">&times;</button>
+        <button type="button" id="closeCloudModal" class="text-xl opacity-60 hover:opacity-100">&times;</button>
       </div>
       <p class="text-xs text-slate-500 dark:text-zinc-400 mb-3">Paste your Firebase Config JSON so all students can view your uploaded PDFs live.</p>
       <textarea id="firebaseConfigInput" rows="5" placeholder='{"apiKey": "...", "projectId": "..."}' class="w-full p-3 rounded-xl bg-slate-100 dark:bg-zinc-950 border border-slate-200 dark:border-zinc-800 text-xs font-mono text-emerald-600 dark:text-emerald-400 focus:outline-none mb-3"></textarea>
       <div class="flex justify-between gap-2">
-        <button id="resetCloudBtn" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-zinc-800 text-xs font-bold">Reset</button>
-        <button id="saveCloudBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Save & Connect</button>
+        <button type="button" id="resetCloudBtn" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-zinc-800 text-xs font-bold">Reset</button>
+        <button type="button" id="saveCloudBtn" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Save & Connect</button>
       </div>
     </div>
   </div>
 
-  <!-- App Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, increment, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+  <!-- Standard Instant Script (Works 100% on All Mobile Browsers) -->
+  <script>
+    (function () {
+      // Change your admin password here
+      var ADMIN_PASS = "hassan123";
 
-    // Change your admin password here
-    const ADMIN_PASS = "hassan123";
+      var SAMPLE_NOTES = [
+        {
+          id: "sample-1",
+          title: "Number Systems & Polynomials — Quick Formula Sheet",
+          subject: "Mathematics",
+          type: "Formula Sheet",
+          desc: "All key identities, laws of exponents, and shortcut tricks for fast exam revision.",
+          pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+          views: 128,
+          createdAt: 1
+        },
+        {
+          id: "sample-2",
+          title: "Matter in Our Surroundings — Complete Chapter Notes",
+          subject: "Science",
+          type: "Chapter Notes",
+          desc: "Clear point-wise definitions, diagrams summary, and important NCERT questions.",
+          pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+          views: 94,
+          createdAt: 2
+        },
+        {
+          id: "sample-3",
+          title: "The Fun They Had & The Road Not Taken — Q&A Bank",
+          subject: "English",
+          type: "Question Bank",
+          desc: "Extract-based MCQs, short answers, and poetic devices explained simply.",
+          pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
+          views: 76,
+          createdAt: 3
+        }
+      ];
 
-    const SAMPLE_NOTES = [
-      {
-        id: "sample-1",
-        title: "Number Systems & Polynomials — Quick Formula Sheet",
-        subject: "Mathematics",
-        type: "Formula Sheet",
-        desc: "All key identities, laws of exponents, and shortcut tricks for fast exam revision.",
-        pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-        views: 128,
-        createdAt: 1
-      },
-      {
-        id: "sample-2",
-        title: "Matter in Our Surroundings — Complete Chapter Notes",
-        subject: "Science",
-        type: "Chapter Notes",
-        desc: "Clear point-wise definitions, diagrams summary, and important NCERT questions.",
-        pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-        views: 94,
-        createdAt: 2
-      },
-      {
-        id: "sample-3",
-        title: "The Fun They Had & The Road Not Taken — Q&A Bank",
-        subject: "English",
-        type: "Question Bank",
-        desc: "Extract-based MCQs, short answers, and poetic devices explained simply.",
-        pdfUrl: "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf",
-        views: 76,
-        createdAt: 3
-      }
-    ];
+      var notes = [];
+      var activeSubject = "All";
+      var searchQuery = "";
+      var isAdmin = false;
+      try { isAdmin = sessionStorage.getItem("study_admin") === "true"; } catch (e) {}
 
-    let notes = [];
-    let activeSubject = "All";
-    let searchQuery = "";
-    let isAdmin = sessionStorage.getItem("study_admin") === "true";
-    let db = null;
+      var notesGrid = document.getElementById("notesGrid");
+      var emptyState = document.getElementById("emptyState");
 
-    const notesGrid = document.getElementById("notesGrid");
-    const emptyState = document.getElementById("emptyState");
-
-    // Theme Toggle
-    document.getElementById("themeToggle").onclick = () => {
-      document.documentElement.classList.toggle("dark");
-    };
-
-    function updateAdminUI() {
-      if (isAdmin) {
-        document.getElementById("adminUnlockedBadge").classList.remove("hidden");
-      }
-    }
-    updateAdminUI();
-
-    function fileToBase64(file) {
-      return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(reader.result);
-        reader.onerror = reject;
-        reader.readAsDataURL(file);
+      // Theme Toggle
+      document.getElementById("themeToggle").addEventListener("click", function () {
+        document.documentElement.classList.toggle("dark");
       });
-    }
 
-    function initCloud() {
-      const cfg = localStorage.getItem("study_firebase_config");
-      if (!cfg) {
-        loadLocalNotes();
-        return;
+      function updateAdminUI() {
+        if (isAdmin) {
+          document.getElementById("adminUnlockedBadge").classList.remove("hidden");
+        }
       }
-      try {
-        const app = initializeApp(JSON.parse(cfg));
-        db = getFirestore(app);
-        document.getElementById("cloudDot").classList.replace("bg-amber-400", "bg-emerald-400");
-        document.getElementById("cloudStatusText").textContent = "Cloud Live";
+      updateAdminUI();
 
-        const q = query(collection(db, "hassan_study_pdfs"), orderBy("createdAt", "desc"));
-        onSnapshot(q, (snap) => {
-          notes = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-          if (notes.length === 0) notes = [...SAMPLE_NOTES];
-          renderNotes();
-        }, () => loadLocalNotes());
-      } catch {
-        loadLocalNotes();
+      function loadNotes() {
+        try {
+          var saved = localStorage.getItem("hassan_local_pdfs");
+          notes = saved ? JSON.parse(saved) : SAMPLE_NOTES.slice();
+        } catch (e) {
+          notes = SAMPLE_NOTES.slice();
+        }
+        renderNotes();
       }
-    }
 
-    function loadLocalNotes() {
-      const saved = localStorage.getItem("hassan_local_pdfs");
-      notes = saved ? JSON.parse(saved) : [...SAMPLE_NOTES];
-      renderNotes();
-    }
+      function saveNotes() {
+        try {
+          localStorage.setItem("hassan_local_pdfs", JSON.stringify(notes));
+        } catch (e) {
+          alert("Storage full! Please paste a Google Drive link for large PDFs.");
+        }
+        renderNotes();
+      }
 
-    function saveLocalNotes() {
-      localStorage.setItem("hassan_local_pdfs", JSON.stringify(notes));
-      renderNotes();
-    }
+      function renderNotes() {
+        var filtered = notes.filter(function (n) {
+          var matchSub = activeSubject === "All" || n.subject === activeSubject;
+          var matchText = n.title.toLowerCase().indexOf(searchQuery) !== -1 ||
+                          (n.desc || "").toLowerCase().indexOf(searchQuery) !== -1 ||
+                          n.subject.toLowerCase().indexOf(searchQuery) !== -1;
+          return matchSub && matchText;
+        });
 
-    function renderNotes() {
-      const filtered = notes.filter(n => {
-        const matchSub = activeSubject === "All" || n.subject === activeSubject;
-        const matchText = n.title.toLowerCase().includes(searchQuery) || (n.desc || "").toLowerCase().includes(searchQuery) || n.subject.toLowerCase().includes(searchQuery);
-        return mat
+        document.getElementById("totalPdfsCount").textContent = notes.length;
+        var totalViews = notes.reduce(function (s, n) { return s + (n.views || 0); }, 0);
+        document.getElementById("totalDownloadsCount").textContent = totalViews;
+
+        if (filtered.length === 0) {
+          notesGrid.innerHTML = "";
+          emptyState.classList.remove("hidden");
+          return;
+        }
+        emptyState.classList.add("hidden");
+
+        notesGrid.innerHTML = filtered.map(function (item) {
+          var delBtnHtml = (isAdmin && item.id.indexOf("sample-") !== 0)
+            ? '<button type="button" data-del="' + item.id + '" class="del-btn px-2.5 py-1.5 rounded-lg bg-rose-500/10 text-rose-500 hover:bg-rose-500 hover:text-white text-xs font-bold transition">Delete</button>'
+            : '';
+
+          return (
+            '<div class="glass-card rounded-2xl p-5 border border-slate-200 dark:border-zinc-800/90 hover:border-emerald-500/60 transition flex
